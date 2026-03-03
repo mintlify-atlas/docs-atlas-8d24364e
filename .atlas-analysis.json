@@ -1,0 +1,186 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Lumo UI",
+  "projectDescription": "A Gradle plugin to build your Compose component library through a CLI",
+  "theme": "palm",
+  "primaryColor": "#8B5CF6",
+  "lightColor": "#A78BFA",
+  "darkColor": "#7C3AED",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "CLI Commands",
+            "pages": [
+              "commands/overview",
+              "commands/init",
+              "commands/setup",
+              "commands/add",
+              "commands/add-all",
+              "commands/required-deps"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/lumo-properties",
+              "configuration/theme-customization",
+              "configuration/directory-structure"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/android-setup",
+              "guides/multiplatform-setup",
+              "guides/customizing-components",
+              "guides/theming"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "components/index"
+            ]
+          },
+          {
+            "group": "Form Components",
+            "pages": [
+              "components/button",
+              "components/textfield",
+              "components/checkbox",
+              "components/radio-button",
+              "components/switch",
+              "components/slider",
+              "components/otp-textfield"
+            ]
+          },
+          {
+            "group": "Layout Components",
+            "pages": [
+              "components/card",
+              "components/surface",
+              "components/scaffold",
+              "components/divider",
+              "components/accordion"
+            ]
+          },
+          {
+            "group": "Navigation Components",
+            "pages": [
+              "components/navigation-bar",
+              "components/top-bar",
+              "components/modal-bottom-sheet"
+            ]
+          },
+          {
+            "group": "Feedback Components",
+            "pages": [
+              "components/alert-dialog",
+              "components/snackbar",
+              "components/progress-indicators",
+              "components/tooltip",
+              "components/badge"
+            ]
+          },
+          {
+            "group": "Display Components",
+            "pages": [
+              "components/text",
+              "components/icon",
+              "components/icon-button",
+              "components/chip"
+            ]
+          },
+          {
+            "group": "Theming",
+            "pages": [
+              "components/theme",
+              "components/system-bars"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "API",
+            "pages": [
+              "reference/plugin-api",
+              "reference/gradle-tasks",
+              "reference/configuration-properties"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "reference/troubleshooting",
+              "reference/faq",
+              "reference/contributing",
+              "reference/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "CLI-based component generation via Gradle plugin",
+    "26+ customizable Compose UI components",
+    "Full Kotlin Multiplatform support (Android, iOS, Desktop, Web)",
+    "Copy-paste workflow - no runtime dependencies",
+    "Customizable theme system",
+    "Maven Central distribution"
+  ],
+  "publicApiSurface": [
+    "lumo --init",
+    "lumo --setup",
+    "lumo --add <component>",
+    "lumo --add-all",
+    "lumo --available-components",
+    "lumo --required-deps",
+    "lumo --plugin-help",
+    "Button",
+    "TextField",
+    "Card",
+    "Checkbox",
+    "Switch",
+    "Slider",
+    "Badge",
+    "Chip",
+    "AlertDialog",
+    "Snackbar",
+    "NavigationBar",
+    "TopBar",
+    "ModalBottomSheet",
+    "Accordion",
+    "RadioButton",
+    "ProgressIndicators",
+    "Scaffold",
+    "Surface",
+    "Text",
+    "Icon",
+    "IconButton",
+    "OTPTextField",
+    "Theme",
+    "SystemBars",
+    "Tooltip",
+    "Divider"
+  ]
+}

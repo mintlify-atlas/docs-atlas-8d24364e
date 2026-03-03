@@ -1,122 +1,156 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Lumo UI",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#8B5CF6",
+    "light": "#A78BFA",
+    "dark": "#7C3AED"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/nomanr/lumo-ui"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/nomanr/lumo-ui"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "CLI Commands",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "commands/overview",
+              "commands/init",
+              "commands/setup",
+              "commands/add",
+              "commands/add-all",
+              "commands/available-components",
+              "commands/required-deps"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Configuration",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "configuration/lumo-properties",
+              "configuration/theme-customization",
+              "configuration/directory-structure"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Guides",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "guides/android-setup",
+              "guides/multiplatform-setup",
+              "guides/customizing-components",
+              "guides/theming"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Components",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Overview",
             "pages": [
-              "api-reference/introduction"
+              "components/index"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Form Components",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "components/button",
+              "components/textfield",
+              "components/checkbox",
+              "components/radio-button",
+              "components/switch",
+              "components/slider",
+              "components/otp-textfield"
+            ]
+          },
+          {
+            "group": "Layout Components",
+            "pages": [
+              "components/card",
+              "components/surface",
+              "components/scaffold",
+              "components/divider",
+              "components/accordion"
+            ]
+          },
+          {
+            "group": "Navigation Components",
+            "pages": [
+              "components/navigation-bar",
+              "components/top-bar",
+              "components/modal-bottom-sheet"
+            ]
+          },
+          {
+            "group": "Feedback Components",
+            "pages": [
+              "components/alert-dialog",
+              "components/snackbar",
+              "components/progress-indicators",
+              "components/tooltip",
+              "components/badge"
+            ]
+          },
+          {
+            "group": "Display Components",
+            "pages": [
+              "components/text",
+              "components/icon",
+              "components/icon-button",
+              "components/chip"
+            ]
+          },
+          {
+            "group": "Theming",
+            "pages": [
+              "components/theme",
+              "components/system-bars"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "API",
+            "pages": [
+              "reference/plugin-api",
+              "reference/gradle-tasks",
+              "reference/configuration-properties"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "reference/troubleshooting",
+              "reference/faq",
+              "reference/contributing",
+              "reference/changelog"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

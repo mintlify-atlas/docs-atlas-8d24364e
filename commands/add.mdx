@@ -1,0 +1,262 @@
+---
+title: add Command
+description: Add a specific Lumo UI component to your project
+---
+
+The `--add` command generates a specific UI component and its dependencies in your project.
+
+## Syntax
+
+```bash
+./gradlew lumo --add <ComponentName>
+```
+
+## Parameters
+
+<ParamField path="ComponentName" type="string" required>
+  The name of the component to add. Component names are case-sensitive.
+  
+  Use `./gradlew lumo --available-components` to see all available components.
+</ParamField>
+
+## What It Does
+
+The add command:
+
+1. Validates your `lumo.properties` configuration
+2. Checks that the component name is valid
+3. Generates the component file(s)
+4. Generates any supporting/dependency files
+5. For Kotlin Multiplatform, generates platform-specific files when needed
+
+## Available Components
+
+<CardGroup cols={3}>
+  <Card title="Accordion" icon="bars-staggered"/>
+  <Card title="AlertDialog" icon="circle-exclamation"/>
+  <Card title="Badge" icon="certificate"/>
+  <Card title="Button" icon="hand-pointer"/>
+  <Card title="Card" icon="square"/>
+  <Card title="Checkbox" icon="square-check"/>
+  <Card title="Chip" icon="tag"/>
+  <Card title="Divider" icon="minus"/>
+  <Card title="Icon" icon="icons"/>
+  <Card title="IconButton" icon="circle-dot"/>
+  <Card title="ModalBottomSheet" icon="sheet-plastic"/>
+  <Card title="NavigationBar" icon="bars"/>
+  <Card title="OTPTextField" icon="keyboard"/>
+  <Card title="ProgressIndicators" icon="spinner"/>
+  <Card title="RadioButton" icon="circle-dot"/>
+  <Card title="Scaffold" icon="table-cells"/>
+  <Card title="Slider" icon="sliders"/>
+  <Card title="Surface" icon="layer-group"/>
+  <Card title="Snackbar" icon="comment"/>
+  <Card title="Switch" icon="toggle-on"/>
+  <Card title="SystemBars" icon="window-maximize"/>
+  <Card title="Text" icon="font"/>
+  <Card title="TextField" icon="input-text"/>
+  <Card title="Theme" icon="palette"/>
+  <Card title="Tooltip" icon="message"/>
+  <Card title="TopBar" icon="window-restore"/>
+</CardGroup>
+
+## Examples
+
+### Add a Button Component
+
+```bash
+./gradlew lumo --add Button
+```
+
+Output:
+```bash
+Generating Button ...
+
+Generated 'Button' files:
+/path/to/project/app/src/main/java/com/example/ui/components/Button.kt
+
+'Button' generated successfully.
+Generated Files: 1
+Scroll up to see the generated files.
+```
+
+### Add a Card Component
+
+```bash
+./gradlew lumo --add Card
+```
+
+Output:
+```bash
+Generating Card ...
+
+Generated supporting files:
+/path/to/project/app/src/main/java/com/example/ui/components/Surface.kt
+
+Generated 'Card' files:
+/path/to/project/app/src/main/java/com/example/ui/components/Card.kt
+
+'Card' generated successfully.
+Generated Files: 2
+Scroll up to see the generated files.
+```
+
+<Note>
+Some components have dependencies on other components. These supporting files are automatically generated.
+</Note>
+
+### Add TextField with Dependencies
+
+```bash
+./gradlew lumo --add TextField
+```
+
+Output:
+```bash
+Generating TextField ...
+
+Generated supporting files:
+/path/to/project/app/src/main/java/com/example/ui/components/Icon.kt
+
+Generated 'TextField' files:
+/path/to/project/app/src/main/java/com/example/ui/components/TextField.kt
+
+'TextField' generated successfully.
+Generated Files: 2
+Scroll up to see the generated files.
+```
+
+## Prerequisites
+
+<Warning>
+The plugin must be initialized and configured before adding components.
+</Warning>
+
+Required setup:
+1. Run `./gradlew lumo --init`
+2. Configure `lumo.properties`
+3. Add required dependencies to `build.gradle.kts`
+4. Run `./gradlew lumo --setup` to generate theme
+
+## Generated Code
+
+Generated component files include:
+
+- Fully functional Compose components
+- Your configured package name
+- Integration with your theme (using `ThemeName` from config)
+- Material3 design patterns
+- Customizable parameters
+
+## Error Cases
+
+<Warning>
+**Invalid Component Name**
+
+```bash
+Invalid component name InvalidName. Find supported components: https://lumoui.com
+```
+
+Solution: Check spelling (case-sensitive) or run `./gradlew lumo --available-components`
+</Warning>
+
+<Warning>
+**File Already Exists**
+
+```bash
+Failed to generate some files as they already exist:
+/path/to/Button.kt
+```
+
+Solution: The component already exists. Delete it to regenerate, or edit it directly.
+</Warning>
+
+<Warning>
+**Configuration Not Found**
+
+```bash
+The plugin is not setup. Run the plugin with --init to get started.
+```
+
+Solution: Run initialization and setup first.
+</Warning>
+
+## File Locations
+
+Generated files are placed in the directory specified by `ComponentsDir` in your configuration:
+
+```
+ComponentsDir/
+├── Button.kt
+├── Card.kt
+├── TextField.kt
+├── theme/
+│   ├── Theme.kt
+│   ├── Color.kt
+│   └── Type.kt
+└── ...
+```
+
+## Kotlin Multiplatform Support
+
+For Kotlin Multiplatform projects:
+
+- Common components are generated in `commonMain`
+- Platform-specific implementations go to `androidMain`, `iosMain`, etc.
+- The plugin automatically detects source sets based on your directory structure
+
+Example output:
+```bash
+Generated 'SystemBars' files:
+/path/to/shared/src/commonMain/kotlin/com/example/ui/components/SystemBars.kt
+/path/to/shared/src/androidMain/kotlin/com/example/ui/components/SystemBars.android.kt
+/path/to/shared/src/iosMain/kotlin/com/example/ui/components/SystemBars.ios.kt
+```
+
+## Using Generated Components
+
+After generation, import and use components in your code:
+
+```kotlin
+import com.example.ui.components.Button
+import com.example.ui.components.Card
+import com.example.ui.components.theme.MyAppTheme
+
+@Composable
+fun MyScreen() {
+    MyAppTheme {
+        Card {
+            Button(onClick = { /* ... */ }) {
+                Text("Click Me")
+            }
+        }
+    }
+}
+```
+
+## Tips
+
+<Tip>
+**Add Multiple Components**
+
+You can run the command multiple times to add different components, or use [add-all](/commands/add-all) to add everything at once.
+</Tip>
+
+<Tip>
+**Check Component List**
+
+Use `./gradlew lumo --available-components` to see all available components before adding them.
+</Tip>
+
+<Tip>
+**Customize After Generation**
+
+Generated components are meant to be customized. Edit them to fit your design requirements.
+</Tip>
+
+## Next Steps
+
+- [Add all components](/commands/add-all) at once
+- [View available components](/commands/available-components) list
+- Customize generated components for your design system
+- Build your UI using the components

@@ -1,0 +1,218 @@
+---
+title: Surface
+description: The foundational building block for creating UI with material-like surfaces
+icon: 'layer-group'
+---
+
+Surface is the base component for creating material-like surfaces with shape, color, and elevation. It serves as the foundation for many other Lumo UI components.
+
+## Basic Surface
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier to be applied to the surface
+</ParamField>
+
+<ParamField path="shape" type="Shape" default="RectangleShape">
+  Shape of the surface
+</ParamField>
+
+<ParamField path="color" type="Color" default="AppTheme.colors.surface">
+  Background color of the surface
+</ParamField>
+
+<ParamField path="contentColor" type="Color" default="contentColorFor(color)">
+  Color for content inside the surface. Automatically derived from background color
+</ParamField>
+
+<ParamField path="shadowElevation" type="Dp" default="0.dp">
+  Elevation for casting shadow. Higher values create deeper shadows
+</ParamField>
+
+<ParamField path="border" type="BorderStroke?" default="null">
+  Optional border to draw around the surface
+</ParamField>
+
+<ParamField path="content" type="@Composable () -> Unit" required>
+  Content to be displayed inside the surface
+</ParamField>
+
+## Clickable Surface
+
+For surfaces that respond to clicks:
+
+<ParamField path="onClick" type="() -> Unit" required>
+  Callback invoked when the surface is clicked
+</ParamField>
+
+<ParamField path="enabled" type="Boolean" default="true">
+  Controls the enabled state of the surface
+</ParamField>
+
+<ParamField path="interactionSource" type="MutableInteractionSource" default="MutableInteractionSource()">
+  Source of interactions for the surface
+</ParamField>
+
+## Selectable Surface
+
+For surfaces with selection state:
+
+<ParamField path="selected" type="Boolean" required>
+  Whether the surface is currently selected
+</ParamField>
+
+<ParamField path="onClick" type="() -> Unit" required>
+  Callback invoked when the surface is clicked
+</ParamField>
+
+## Toggleable Surface
+
+For surfaces with checked/unchecked state:
+
+<ParamField path="checked" type="Boolean" required>
+  Whether the surface is currently checked
+</ParamField>
+
+<ParamField path="onCheckedChange" type="(Boolean) -> Unit" required>
+  Callback invoked when the checked state changes
+</ParamField>
+
+## Usage Examples
+
+### Basic Surface
+
+```kotlin
+Surface(
+    modifier = Modifier.fillMaxSize(),
+    color = AppTheme.colors.surface
+) {
+    Text("Content on surface")
+}
+```
+
+### Surface with Elevation
+
+```kotlin
+Surface(
+    modifier = Modifier.size(200.dp),
+    shape = RoundedCornerShape(16.dp),
+    shadowElevation = 8.dp,
+    color = AppTheme.colors.background
+) {
+    // Content
+}
+```
+
+### Clickable Surface
+
+```kotlin
+Surface(
+    onClick = { /* Handle click */ },
+    modifier = Modifier.fillMaxWidth(),
+    shape = RoundedCornerShape(12.dp),
+    color = AppTheme.colors.surface
+) {
+    Text("Clickable surface")
+}
+```
+
+### Surface with Border
+
+```kotlin
+Surface(
+    modifier = Modifier.size(100.dp),
+    border = BorderStroke(2.dp, Color.Blue),
+    shape = CircleShape
+) {
+    // Content
+}
+```
+
+### Selectable Surface
+
+```kotlin
+var selected by remember { mutableStateOf(false) }
+
+Surface(
+    selected = selected,
+    onClick = { selected = !selected },
+    modifier = Modifier.fillMaxWidth(),
+    color = if (selected) {
+        AppTheme.colors.primary
+    } else {
+        AppTheme.colors.surface
+    }
+) {
+    Text("Selectable surface")
+}
+```
+
+### Toggleable Surface
+
+```kotlin
+var checked by remember { mutableStateOf(false) }
+
+Surface(
+    checked = checked,
+    onCheckedChange = { checked = it },
+    modifier = Modifier.size(100.dp)
+) {
+    Icon(
+        imageVector = if (checked) Icons.Default.CheckCircle else Icons.Default.Circle,
+        contentDescription = null
+    )
+}
+```
+
+## Styling Options
+
+### Shape
+
+Apply various shapes to the surface:
+
+```kotlin
+// Rounded corners
+Surface(shape = RoundedCornerShape(16.dp)) { }
+
+// Circle
+Surface(shape = CircleShape) { }
+
+// Cut corners
+Surface(shape = CutCornerShape(8.dp)) { }
+
+// Custom shape
+Surface(shape = RoundedCornerShape(
+    topStart = 16.dp,
+    topEnd = 16.dp,
+    bottomStart = 0.dp,
+    bottomEnd = 0.dp
+)) { }
+```
+
+### Elevation and Shadow
+
+Control the shadow depth:
+
+```kotlin
+// No elevation
+Surface(shadowElevation = 0.dp) { }
+
+// Small elevation
+Surface(shadowElevation = 2.dp) { }
+
+// Large elevation
+Surface(shadowElevation = 16.dp) { }
+```
+
+The shadow color is controlled by `AppTheme.colors.elevation`.
+
+## Features
+
+- **Automatic Content Color**: Automatically provides appropriate content color based on background color
+- **Ripple Effect**: Clickable surfaces include ripple indication
+- **Accessibility**: Proper semantics for screen readers
+- **Interaction States**: Supports hover, press, focus, and drag states
+- **Composition Integration**: Provides LocalContentColor to descendants
+
+## Source Reference
+
+Surface component implementation: `components-lab/src/commonMain/kotlin/com/nomanr/lumo/ui/components/Surface.kt`

@@ -1,0 +1,576 @@
+---
+title: Kotlin Multiplatform Setup
+description: Set up Lumo UI for Android, iOS, Desktop, and Web platforms
+---
+
+Lumo UI fully supports Kotlin Multiplatform, allowing you to share UI code across Android, iOS, Desktop (JVM), and Web (JS/Wasm).
+
+## Prerequisites
+
+- Android Studio Hedgehog (2023.1.1) or later
+- Kotlin 2.1.0 or later
+- For iOS: Xcode 14.0 or later (macOS only)
+- For Desktop: JDK 17 or later
+- Minimum SDK 24 for Android
+
+## Platform Support
+
+Lumo UI supports the following platforms:
+
+- **Android** (androidTarget)
+- **iOS** (iosArm64, iosX64, iosSimulatorArm64)
+- **macOS** (macosX64, macosArm64)
+- **Desktop** (JVM)
+- **Web** (JS and Wasm)
+
+## Project Setup
+
+<Steps>
+  <Step title="Create Multiplatform Project">
+    Create a new Kotlin Multiplatform project or open an existing one. Your project structure should include:
+
+    ```
+    your-multiplatform-app/
+    ├── common/                 # Shared common module
+    ├── android/               # Android runner
+    ├── desktop/               # Desktop runner
+    ├── web/                   # Web runner
+    ├── ios/                   # iOS configuration
+    └── ui-components/         # Shared UI components
+    ```
+  </Step>
+
+  <Step title="Configure Version Catalog">
+    Add multiplatform dependencies to `gradle/libs.versions.toml`:
+
+    ```toml gradle/libs.versions.toml
+    [versions]
+    compileSdk = "35"
+    minSdk = "24"
+    targetSdk = "35"
+
+    kotlin = "2.1.0"
+    compose-multiplatform = "1.7.3"
+    androidx-activity-compose = "1.9.3"
+    androidx-lifecycle-compose = "2.8.4"
+    androidx-multiplatform-navigation = "2.8.0-alpha12"
+    nomanr-composables = "1.1.0"
+
+    [libraries]
+    androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity-compose" }
+    androidx-lifecycle-runtime-multiplatform = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle-compose" }
+    androidx-multiplatform-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "androidx-multiplatform-navigation" }
+    nomanr-composables = { group = "com.nomanr", name = "composables", version.ref = "nomanr-composables" }
+
+    [plugins]
+    kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+    android-library = { id = "com.android.library", version.ref = "android-gradle-plugin" }
+    compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+    compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+    ```
+  </Step>
+
+  <Step title="Configure UI Components Module">
+    Create a shared UI components module with multiplatform support:
+
+    ```kotlin ui-components/build.gradle.kts
+    import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+    import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+    plugins {
+        alias(libs.plugins.kotlin.multiplatform)
+        alias(libs.plugins.android.library)
+        alias(libs.plugins.compose.compiler)
+        alias(libs.plugins.compose.multiplatform)
+    }
+
+    kotlin {
+        // Android target
+        androidTarget {
+            compilerOptions {
+                jvmTarget.set(JvmTarget.JVM_11)
+            }
+        }
+
+        // iOS targets
+        iosArm64()
+        iosX64()
+        iosSimulatorArm64()
+        
+        // macOS targets
+        macosX64()
+        macosArm64()
+
+        // Desktop target
+        jvm("desktop")
+
+        // Web targets
+        @OptIn(ExperimentalWasmDsl::class)
+        wasmJs {
+            browser()
+        }
+        js(IR)
+
+        sourceSets {
+            // Common dependencies for all platforms
+            commonMain.dependencies {
+                api(compose.runtime)
+                api(compose.foundation)
+                api(compose.material3)
+                api(compose.ui)
+                api(compose.components.resources)
+                api(compose.components.uiToolingPreview)
+                api(libs.androidx.lifecycle.runtime.multiplatform)
+                api(libs.nomanr.composables)
+            }
+
+            // Android-specific dependencies
+            androidMain.dependencies {
+                implementation(compose.preview)
+                implementation(libs.androidx.activity.compose)
+            }
+        }
+    }
+
+    android {
+        namespace = "com.example.yourapp.ui"
+        compileSdk = libs.versions.compileSdk.get().toInt()
+
+        defaultConfig {
+            minSdk = libs.versions.minSdk.get().toInt()
+            targetSdk = libs.versions.targetSdk.get().toInt()
+        }
+        
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_11
+            targetCompatibility = JavaVersion.VERSION_11
+        }
+        
+        packaging {
+            resources {
+                excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            }
+        }
+    }
+    ```
+  </Step>
+
+  <Step title="Configure Common Module">
+    Set up your shared common module with app logic:
+
+    ```kotlin common/build.gradle.kts
+    import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+    import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+    plugins {
+        alias(libs.plugins.kotlin.multiplatform)
+        alias(libs.plugins.android.library)
+        alias(libs.plugins.compose.compiler)
+        alias(libs.plugins.compose.multiplatform)
+        alias(libs.plugins.kotlin.serialization)
+    }
+
+    kotlin {
+        androidTarget {
+            compilerOptions {
+                jvmTarget.set(JvmTarget.JVM_11)
+            }
+        }
+
+        jvm("desktop")
+
+        @OptIn(ExperimentalWasmDsl::class)
+        wasmJs {
+            browser()
+        }
+        js(IR)
+
+        listOf(
+            iosX64(),
+            iosArm64(),
+            iosSimulatorArm64(),
+            macosX64(),
+            macosArm64(),
+        ).forEach { iosTarget ->
+            iosTarget.binaries.framework {
+                baseName = "ComposeApp"
+                isStatic = true
+            }
+        }
+
+        sourceSets {
+            val desktopMain by getting
+
+            androidMain {
+                dependencies {
+                    implementation(libs.androidx.compose.ui.tooling.preview)
+                    implementation(libs.androidx.activity.compose)
+                }
+            }
+            
+            commonMain.dependencies {
+                api(project(":ui-components"))
+                implementation(compose.components.resources)
+                implementation(libs.androidx.multiplatform.navigation)
+                implementation(libs.kotlin.serialization.json)
+                implementation(compose.materialIconsExtended)
+            }
+            
+            desktopMain.dependencies {
+                implementation(compose.desktop.currentOs)
+            }
+        }
+    }
+
+    android {
+        namespace = "com.example.yourapp"
+        compileSdk = libs.versions.compileSdk.get().toInt()
+
+        defaultConfig {
+            minSdk = libs.versions.minSdk.get().toInt()
+            targetSdk = libs.versions.targetSdk.get().toInt()
+        }
+        
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_11
+            targetCompatibility = JavaVersion.VERSION_11
+        }
+        
+        packaging {
+            resources {
+                excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            }
+        }
+    }
+
+    dependencies {
+        debugImplementation(libs.androidx.compose.ui.tooling)
+    }
+    ```
+  </Step>
+
+  <Step title="Create Shared UI Code">
+    Create your shared composables in the common source set:
+
+    <Tabs>
+      <Tab title="commonMain/App.kt">
+        ```kotlin commonMain/kotlin/App.kt
+        import androidx.compose.foundation.layout.*
+        import androidx.compose.runtime.*
+        import androidx.compose.ui.Alignment
+        import androidx.compose.ui.Modifier
+        import androidx.compose.ui.unit.dp
+        import com.nomanr.lumo.ui.AppTheme
+        import com.nomanr.lumo.ui.components.*
+
+        @Composable
+        fun App() {
+            AppTheme {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    MainContent(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    )
+                }
+            }
+        }
+
+        @Composable
+        fun MainContent(modifier: Modifier = Modifier) {
+            var text by remember { mutableStateOf("") }
+
+            Column(
+                modifier = modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "Hello Multiplatform!",
+                    style = AppTheme.typography.h1
+                )
+
+                TextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    placeholder = { Text("Enter text") },
+                    label = { Text("Input") }
+                )
+
+                Button(
+                    text = "Click Me",
+                    variant = ButtonVariant.Primary,
+                    onClick = { /* Handle click */ }
+                )
+            }
+        }
+        ```
+      </Tab>
+
+      <Tab title="androidMain">
+        ```kotlin androidMain/kotlin/MainActivity.kt
+        package com.example.yourapp.android
+
+        import android.os.Bundle
+        import androidx.activity.ComponentActivity
+        import androidx.activity.compose.setContent
+        import App
+
+        class MainActivity : ComponentActivity() {
+            override fun onCreate(savedInstanceState: Bundle?) {
+                super.onCreate(savedInstanceState)
+                setContent {
+                    App()
+                }
+            }
+        }
+        ```
+      </Tab>
+
+      <Tab title="desktopMain">
+        ```kotlin desktopMain/kotlin/main.kt
+        import androidx.compose.ui.window.Window
+        import androidx.compose.ui.window.application
+
+        fun main() = application {
+            Window(
+                onCloseRequest = ::exitApplication,
+                title = "Lumo UI App",
+            ) {
+                App()
+            }
+        }
+        ```
+      </Tab>
+
+      <Tab title="iosMain">
+        ```kotlin iosMain/kotlin/main.kt
+        import androidx.compose.ui.window.ComposeUIViewController
+
+        fun MainViewController() = ComposeUIViewController { App() }
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Platform-Specific Configuration">
+    <Tabs>
+      <Tab title="Android">
+        Configure the Android module:
+
+        ```kotlin android/build.gradle.kts
+        plugins {
+            alias(libs.plugins.android.application)
+            alias(libs.plugins.kotlin.android)
+            alias(libs.plugins.compose.compiler)
+        }
+
+        android {
+            namespace = "com.example.yourapp.android"
+            compileSdk = libs.versions.compileSdk.get().toInt()
+
+            defaultConfig {
+                applicationId = "com.example.yourapp"
+                minSdk = libs.versions.minSdk.get().toInt()
+                targetSdk = libs.versions.targetSdk.get().toInt()
+                versionCode = 1
+                versionName = "1.0"
+            }
+        }
+
+        dependencies {
+            implementation(project(":common"))
+        }
+        ```
+      </Tab>
+
+      <Tab title="iOS">
+        In your Xcode project, link the generated framework:
+
+        1. Open your iOS project in Xcode
+        2. Add the framework to **Frameworks, Libraries, and Embedded Content**
+        3. Import in Swift:
+
+        ```swift ContentView.swift
+        import SwiftUI
+        import ComposeApp
+
+        struct ContentView: View {
+            var body: some View {
+                ComposeView()
+                    .ignoresSafeArea(.all)
+            }
+        }
+
+        struct ComposeView: UIViewControllerRepresentable {
+            func makeUIViewController(context: Context) -> UIViewController {
+                MainKt.MainViewController()
+            }
+
+            func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+        }
+        ```
+      </Tab>
+
+      <Tab title="Desktop">
+        Configure desktop module:
+
+        ```kotlin desktop/build.gradle.kts
+        import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+
+        plugins {
+            alias(libs.plugins.kotlin.multiplatform)
+            alias(libs.plugins.compose.multiplatform)
+            alias(libs.plugins.compose.compiler)
+        }
+
+        kotlin {
+            jvm {
+                withJava()
+            }
+
+            sourceSets {
+                jvmMain.dependencies {
+                    implementation(project(":common"))
+                    implementation(compose.desktop.currentOs)
+                }
+            }
+        }
+
+        compose.desktop {
+            application {
+                mainClass = "MainKt"
+
+                nativeDistributions {
+                    targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+                    packageName = "Lumo UI App"
+                    packageVersion = "1.0.0"
+                }
+            }
+        }
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Build and Run">
+    <Tabs>
+      <Tab title="Android">
+        ```bash
+        ./gradlew :android:installDebug
+        ```
+      </Tab>
+
+      <Tab title="iOS">
+        ```bash
+        ./gradlew :common:embedAndSignAppleFrameworkForXcode
+        ```
+        Then run from Xcode.
+      </Tab>
+
+      <Tab title="Desktop">
+        ```bash
+        ./gradlew :desktop:run
+        ```
+      </Tab>
+
+      <Tab title="Web">
+        ```bash
+        ./gradlew :web:wasmJsBrowserRun
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Source Set Structure
+
+```
+common/src/
+├── commonMain/kotlin/          # Shared code for all platforms
+├── androidMain/kotlin/         # Android-specific code
+├── iosMain/kotlin/            # iOS-specific code
+├── desktopMain/kotlin/        # Desktop-specific code
+└── jsMain/kotlin/             # Web-specific code
+```
+
+## Platform-Specific Components
+
+Some components have platform-specific implementations:
+
+```kotlin
+// commonMain - Interface
+expect fun getPlatformName(): String
+
+// androidMain - Implementation
+actual fun getPlatformName(): String = "Android"
+
+// iosMain - Implementation  
+actual fun getPlatformName(): String = "iOS"
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="iOS Framework not found">
+    Make sure you've generated the iOS framework:
+
+    ```bash
+    ./gradlew :common:embedAndSignAppleFrameworkForXcode
+    ```
+
+    Check Xcode's **Build Phases** includes a script to build the framework.
+  </Accordion>
+
+  <Accordion title="JVM target mismatch">
+    Ensure consistent JVM targets across modules:
+
+    ```kotlin
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Desktop app won't launch">
+    Verify your main class is correctly specified:
+
+    ```kotlin
+    compose.desktop {
+        application {
+            mainClass = "MainKt"  // Must match your actual main function file
+        }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Wasm build errors">
+    Make sure you're using experimental Wasm DSL:
+
+    ```kotlin
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Theming" icon="palette" href="/guides/theming">
+    Learn how to customize your multiplatform theme
+  </Card>
+  <Card title="Navigation" icon="map" href="/guides/navigation">
+    Set up multiplatform navigation
+  </Card>
+  <Card title="Components" icon="grid" href="/components/button">
+    Explore all available components
+  </Card>
+  <Card title="Android Setup" icon="android" href="/guides/android-setup">
+    Android-only setup guide
+  </Card>
+</CardGroup>

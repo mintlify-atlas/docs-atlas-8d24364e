@@ -1,0 +1,336 @@
+---
+title: available-components Command
+description: List all available Lumo UI components
+---
+
+The `--available-components` command displays a list of all components that can be added to your project.
+
+## Syntax
+
+```bash
+./gradlew lumo --available-components
+```
+
+## What It Does
+
+The command:
+
+1. Retrieves the list of all supported components from the template registry
+2. Displays each component name
+3. No configuration validation required
+
+<Note>
+This command works even without `lumo.properties` configuration, making it useful for exploring components before initialization.
+</Note>
+
+## Output
+
+When run, you'll see:
+
+```bash
+Available components:
+Accordion
+AlertDialog
+Badge
+Button
+Card
+Checkbox
+Chip
+Divider
+Icon
+IconButton
+ModalBottomSheet
+NavigationBar
+OTPTextField
+ProgressIndicators
+RadioButton
+Scaffold
+Slider
+Surface
+Snackbar
+Switch
+SystemBars
+Text
+TextField
+Theme
+Tooltip
+TopBar
+```
+
+## All Available Components
+
+<CardGroup cols={2}>
+  <Card title="Accordion" icon="bars-staggered">
+    Expandable content sections
+  </Card>
+  <Card title="AlertDialog" icon="circle-exclamation">
+    Modal dialog for alerts and confirmations
+  </Card>
+  <Card title="Badge" icon="certificate">
+    Small status indicators
+  </Card>
+  <Card title="Button" icon="hand-pointer">
+    Standard clickable button
+  </Card>
+  <Card title="Card" icon="square">
+    Container for content grouping
+  </Card>
+  <Card title="Checkbox" icon="square-check">
+    Binary selection control
+  </Card>
+  <Card title="Chip" icon="tag">
+    Compact elements for actions or info
+  </Card>
+  <Card title="Divider" icon="minus">
+    Visual separator between content
+  </Card>
+  <Card title="Icon" icon="icons">
+    Display icons from Material icons
+  </Card>
+  <Card title="IconButton" icon="circle-dot">
+    Button with icon only
+  </Card>
+  <Card title="ModalBottomSheet" icon="sheet-plastic">
+    Bottom sheet for modal content
+  </Card>
+  <Card title="NavigationBar" icon="bars">
+    Bottom navigation bar
+  </Card>
+  <Card title="OTPTextField" icon="keyboard">
+    One-time password input field
+  </Card>
+  <Card title="ProgressIndicators" icon="spinner">
+    Loading and progress indicators
+  </Card>
+  <Card title="RadioButton" icon="circle-dot">
+    Single selection from a group
+  </Card>
+  <Card title="Scaffold" icon="table-cells">
+    Basic screen structure layout
+  </Card>
+  <Card title="Slider" icon="sliders">
+    Range selection control
+  </Card>
+  <Card title="Surface" icon="layer-group">
+    Basic container with elevation
+  </Card>
+  <Card title="Snackbar" icon="comment">
+    Temporary message at bottom
+  </Card>
+  <Card title="Switch" icon="toggle-on">
+    Toggle between on/off states
+  </Card>
+  <Card title="SystemBars" icon="window-maximize">
+    System status and navigation bars
+  </Card>
+  <Card title="Text" icon="font">
+    Styled text display
+  </Card>
+  <Card title="TextField" icon="input-text">
+    Text input field
+  </Card>
+  <Card title="Theme" icon="palette">
+    Application theme configuration
+  </Card>
+  <Card title="Tooltip" icon="message">
+    Contextual help text
+  </Card>
+  <Card title="TopBar" icon="window-restore">
+    Top app bar for navigation
+  </Card>
+</CardGroup>
+
+## Component Categories
+
+<Tabs>
+  <Tab title="Input">
+    Components for user input:
+    - Button
+    - Checkbox
+    - Chip
+    - IconButton
+    - OTPTextField
+    - RadioButton
+    - Slider
+    - Switch
+    - TextField
+  </Tab>
+  
+  <Tab title="Layout">
+    Components for structure and layout:
+    - Card
+    - Divider
+    - ModalBottomSheet
+    - Scaffold
+    - Surface
+    - SystemBars
+  </Tab>
+  
+  <Tab title="Navigation">
+    Components for app navigation:
+    - NavigationBar
+    - TopBar
+  </Tab>
+  
+  <Tab title="Feedback">
+    Components for user feedback:
+    - AlertDialog
+    - ProgressIndicators
+    - Snackbar
+    - Tooltip
+  </Tab>
+  
+  <Tab title="Display">
+    Components for displaying content:
+    - Accordion
+    - Badge
+    - Icon
+    - Text
+    - Theme
+  </Tab>
+</Tabs>
+
+## Using Component Names
+
+Component names are **case-sensitive**. Use the exact names shown in the output:
+
+```bash
+# Correct
+./gradlew lumo --add Button
+./gradlew lumo --add TextField
+./gradlew lumo --add AlertDialog
+
+# Incorrect (will fail)
+./gradlew lumo --add button
+./gradlew lumo --add textfield
+./gradlew lumo --add alertdialog
+```
+
+<Warning>
+Component names must match exactly, including capitalization. `Button` works, but `button` does not.
+</Warning>
+
+## When to Use
+
+Use this command:
+
+- **Before initialization** - Explore available components
+- **During planning** - Decide which components you need
+- **For reference** - Check exact component names for the `--add` command
+- **When learning** - Discover what's available in Lumo UI
+
+## No Configuration Required
+
+Unlike most other commands, `--available-components` doesn't require:
+
+- `lumo.properties` configuration
+- Plugin initialization
+- Dependency setup
+
+This makes it perfect for exploration before committing to the plugin setup.
+
+## Component Details
+
+For detailed information about each component:
+
+1. Add the component to your project
+2. Review the generated source code
+3. Check the [component documentation](/components/index)
+4. Visit the official Lumo UI website
+
+## Example Workflow
+
+```bash
+# 1. See what's available
+./gradlew lumo --available-components
+
+# 2. Initialize if you decide to use Lumo
+./gradlew lumo --init
+
+# 3. Configure and setup
+# Edit lumo.properties
+./gradlew lumo --setup
+
+# 4. Add specific components you identified
+./gradlew lumo --add Button
+./gradlew lumo --add Card
+./gradlew lumo --add TextField
+```
+
+## Platform Support
+
+All components support:
+
+<Check>Android (Jetpack Compose)</Check>
+<Check>Kotlin Multiplatform (Compose Multiplatform)</Check>
+
+Some components may have platform-specific implementations, particularly:
+
+- **SystemBars** - Platform-specific status and navigation bar handling
+- **Navigation components** - May have different behaviors per platform
+- **Platform-specific UI patterns**
+
+## Adding Components
+
+After identifying components you want, use the [add command](/commands/add):
+
+```bash
+# Add individual components
+./gradlew lumo --add ComponentName
+
+# Or add all at once
+./gradlew lumo --add-all
+```
+
+## Component Dependencies
+
+Some components depend on others:
+
+- **Card** requires **Surface**
+- **TextField** requires **Icon**
+- Many components require **Theme**
+
+When you add a component, dependencies are automatically included.
+
+<Tip>
+The `--add` command automatically handles dependencies, so you don't need to worry about the order of adding components.
+</Tip>
+
+## Filtering Output
+
+If you want to filter the list programmatically:
+
+```bash
+# List all components
+./gradlew lumo --available-components
+
+# Filter for specific pattern (using grep)
+./gradlew lumo --available-components | grep -i button
+
+# Count total components
+./gradlew lumo --available-components | grep -v "Available" | wc -l
+```
+
+## Component Count
+
+Currently, Lumo UI provides **26 components** covering common UI patterns and Material Design 3 components.
+
+## Future Components
+
+The component library is actively maintained. Check the Lumo UI website or GitHub repository for:
+
+- New component announcements
+- Upcoming components
+- Component requests
+- Feature updates
+
+## Next Steps
+
+- [Add specific components](/commands/add) to your project
+- [Add all components](/commands/add-all) at once
+- Explore [component documentation](/components/index)
+- Review generated component source code for customization
+
+<Tip>
+Run this command frequently to stay updated on newly available components as the library grows.
+</Tip>

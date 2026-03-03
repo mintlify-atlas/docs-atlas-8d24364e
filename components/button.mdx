@@ -1,0 +1,205 @@
+---
+title: Button
+description: Interactive button component with multiple variants and styles
+---
+
+The Button component provides a customizable, interactive button with support for multiple variants, loading states, and custom content.
+
+## Import
+
+```kotlin
+import com.nomanr.lumo.ui.components.Button
+import com.nomanr.lumo.ui.components.ButtonVariant
+```
+
+Source: `Button.kt:35-57`
+
+## Basic Usage
+
+```kotlin
+Button(
+    text = "Click Me",
+    onClick = { /* handle click */ }
+)
+```
+
+## Component Signature
+
+```kotlin
+@Composable
+fun Button(
+    modifier: Modifier = Modifier,
+    text: String? = null,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    variant: ButtonVariant = ButtonVariant.Primary,
+    onClick: () -> Unit = {},
+    contentPadding: PaddingValues = ButtonDefaults.contentPadding,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    content: (@Composable () -> Unit)? = null,
+)
+```
+
+## Parameters
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier to be applied to the button
+</ParamField>
+
+<ParamField path="text" type="String?" default="null">
+  Text to display in the button. If null, content lambda is used instead
+</ParamField>
+
+<ParamField path="enabled" type="Boolean" default="true">
+  Whether the button is enabled and can be clicked
+</ParamField>
+
+<ParamField path="loading" type="Boolean" default="false">
+  Whether to show a loading indicator (currently not implemented in source)
+</ParamField>
+
+<ParamField path="variant" type="ButtonVariant" default="ButtonVariant.Primary">
+  The visual style variant of the button. See [Button Variants](#button-variants) below
+</ParamField>
+
+<ParamField path="onClick" type="() -> Unit" default="{}">
+  Callback invoked when the button is clicked
+</ParamField>
+
+<ParamField path="contentPadding" type="PaddingValues" default="ButtonDefaults.contentPadding">
+  Padding around the button content (default: 16.dp horizontal, 8.dp vertical)
+</ParamField>
+
+<ParamField path="interactionSource" type="MutableInteractionSource">
+  Source of interactions for the button (hover, press, focus)
+</ParamField>
+
+<ParamField path="content" type="@Composable (() -> Unit)?" default="null">
+  Custom composable content. If provided, text parameter is ignored
+</ParamField>
+
+## Button Variants
+
+The button supports 13 different variants defined in `ButtonVariant` enum (Button.kt:153-167):
+
+### Primary Variants
+
+```kotlin
+// Solid primary color background
+Button(text = "Primary", variant = ButtonVariant.Primary, onClick = {})
+
+// Outlined with primary color border
+Button(text = "Primary Outlined", variant = ButtonVariant.PrimaryOutlined, onClick = {})
+
+// Primary with elevation/shadow
+Button(text = "Primary Elevated", variant = ButtonVariant.PrimaryElevated, onClick = {})
+
+// Borderless primary color text
+Button(text = "Primary Ghost", variant = ButtonVariant.PrimaryGhost, onClick = {})
+```
+
+### Secondary Variants
+
+```kotlin
+Button(text = "Secondary", variant = ButtonVariant.Secondary, onClick = {})
+Button(text = "Secondary Outlined", variant = ButtonVariant.SecondaryOutlined, onClick = {})
+Button(text = "Secondary Elevated", variant = ButtonVariant.SecondaryElevated, onClick = {})
+Button(text = "Secondary Ghost", variant = ButtonVariant.SecondaryGhost, onClick = {})
+```
+
+### Destructive Variants
+
+```kotlin
+Button(text = "Delete", variant = ButtonVariant.Destructive, onClick = {})
+Button(text = "Delete", variant = ButtonVariant.DestructiveOutlined, onClick = {})
+Button(text = "Delete", variant = ButtonVariant.DestructiveElevated, onClick = {})
+Button(text = "Delete", variant = ButtonVariant.DestructiveGhost, onClick = {})
+```
+
+### Ghost Variant
+
+```kotlin
+// Transparent background, uses current content color
+Button(text = "Ghost", variant = ButtonVariant.Ghost, onClick = {})
+```
+
+## Examples
+
+### Basic Buttons
+
+```kotlin
+Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Button(
+        text = "Enabled Button",
+        variant = ButtonVariant.Primary,
+        onClick = { println("Clicked!") }
+    )
+    
+    Button(
+        text = "Disabled Button",
+        variant = ButtonVariant.Primary,
+        enabled = false
+    )
+}
+```
+
+### Custom Content
+
+```kotlin
+Button(
+    onClick = { /* handle click */ },
+    content = {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(imageVector = Icons.Default.Add, contentDescription = null)
+            Text("Add Item")
+        }
+    }
+)
+```
+
+### Different Variants
+
+```kotlin
+// From preview functions (Button.kt:468-632)
+Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Button(text = "Primary", variant = ButtonVariant.Primary, onClick = {})
+    Button(text = "Secondary", variant = ButtonVariant.Secondary, onClick = {})
+    Button(text = "Destructive", variant = ButtonVariant.Destructive, onClick = {})
+}
+
+Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Button(text = "Outlined", variant = ButtonVariant.PrimaryOutlined, onClick = {})
+    Button(text = "Elevated", variant = ButtonVariant.PrimaryElevated, onClick = {})
+    Button(text = "Ghost", variant = ButtonVariant.PrimaryGhost, onClick = {})
+}
+```
+
+## Styling
+
+### Default Styling
+
+From `ButtonDefaults` (Button.kt:188-202):
+- **Min Height**: 44.dp
+- **Shape**: RoundedCornerShape(12.dp)
+- **Horizontal Padding**: 16.dp
+- **Vertical Padding**: 8.dp
+- **Outline Width**: 1.dp (for outlined variants)
+- **Elevation**: 2.dp (for elevated variants)
+
+### Typography
+
+Buttons use `AppTheme.typography.button` style for text (Button.kt:138).
+
+## Accessibility
+
+- Buttons automatically have `Role.Button` semantic property (Button.kt:94)
+- Minimum interactive size of 44.dp height for touch targets
+- Support for interaction states (hover, press, focus) via InteractionSource
+- Disabled state clearly indicated with reduced opacity colors
+
+## Source Reference
+
+Full implementation: `com.nomanr.lumo.ui.components.Button.kt`

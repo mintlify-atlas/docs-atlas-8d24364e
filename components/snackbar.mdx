@@ -1,0 +1,264 @@
+---
+title: Snackbar
+description: Display brief messages at the bottom of the screen with optional actions
+---
+
+Snackbar provides brief feedback about an operation through a message at the bottom of the screen. Snackbars can contain an action button and are temporary by default.
+
+## Usage
+
+```kotlin
+import com.nomanr.lumo.ui.components.snackbar.Snackbar
+import com.nomanr.lumo.ui.components.snackbar.SnackbarHost
+
+val snackbarHostState = remember { SnackbarHostState() }
+
+// Show snackbar
+scope.launch {
+    snackbarHostState.showSnackbar(
+        message = "Item deleted",
+        actionLabel = "Undo"
+    )
+}
+
+// Display snackbar
+SnackbarHost(hostState = snackbarHostState)
+```
+
+## Variants
+
+### Simple Snackbar
+
+Basic message without action:
+
+```kotlin
+Snackbar(
+    modifier = Modifier,
+    content = {
+        Text("Changes saved successfully")
+    }
+)
+```
+
+### Snackbar with Action
+
+Include an action button:
+
+```kotlin
+Snackbar(
+    modifier = Modifier,
+    action = {
+        Text(
+            text = "UNDO",
+            modifier = Modifier.clickable { /* Handle action */ }
+        )
+    },
+    content = {
+        Text("Item deleted")
+    }
+)
+```
+
+### Snackbar with Dismiss Action
+
+Add a dismiss button:
+
+```kotlin
+Snackbar(
+    modifier = Modifier,
+    action = {
+        Text("UNDO", modifier = Modifier.clickable { })
+    },
+    dismissAction = {
+        IconButton(onClick = { /* Dismiss */ }) {
+            Icon(Icons.Default.Close, "Dismiss")
+        }
+    },
+    content = {
+        Text("Message sent")
+    }
+)
+```
+
+### Using SnackbarData
+
+With Material's SnackbarHostState:
+
+```kotlin
+val snackbarHostState = remember { SnackbarHostState() }
+
+SnackbarHost(snackbarHostState) { data ->
+    Snackbar(
+        snackbarData = data,
+        containerColor = AppTheme.colors.primary,
+        contentColor = AppTheme.colors.onPrimary
+    )
+}
+
+// Trigger snackbar
+scope.launch {
+    val result = snackbarHostState.showSnackbar(
+        message = "Operation completed",
+        actionLabel = "View",
+        withDismissAction = true
+    )
+    
+    when (result) {
+        SnackbarResult.ActionPerformed -> { /* Handle action */ }
+        SnackbarResult.Dismissed -> { /* Handle dismiss */ }
+    }
+}
+```
+
+## Parameters
+
+### Snackbar (with SnackbarData)
+
+<ParamField path="snackbarData" type="SnackbarData" required>
+  Data object containing the snackbar message and actions
+</ParamField>
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier for the snackbar container
+</ParamField>
+
+<ParamField path="shape" type="Shape" default="RoundedCornerShape(12.dp)">
+  The shape of the snackbar
+</ParamField>
+
+<ParamField path="containerColor" type="Color" default="AppTheme.colors.primary">
+  Background color of the snackbar
+</ParamField>
+
+<ParamField path="contentColor" type="Color" default="AppTheme.colors.onPrimary">
+  Color for the message text
+</ParamField>
+
+<ParamField path="actionColor" type="Color" default="AppTheme.colors.onPrimary">
+  Background color for the action button
+</ParamField>
+
+<ParamField path="actionContentColor" type="Color" default="AppTheme.colors.primary">
+  Text color for the action button
+</ParamField>
+
+<ParamField path="dismissActionContentColor" type="Color" default="AppTheme.colors.onPrimary">
+  Color for the dismiss action
+</ParamField>
+
+### Snackbar (Custom)
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier for the snackbar container
+</ParamField>
+
+<ParamField path="action" type="@Composable (() -> Unit)?" default="null">
+  Optional action button content
+</ParamField>
+
+<ParamField path="dismissAction" type="@Composable (() -> Unit)?" default="null">
+  Optional dismiss button content
+</ParamField>
+
+<ParamField path="shape" type="Shape" default="RoundedCornerShape(12.dp)">
+  The shape of the snackbar
+</ParamField>
+
+<ParamField path="containerColor" type="Color" default="AppTheme.colors.primary">
+  Background color of the snackbar
+</ParamField>
+
+<ParamField path="contentColor" type="Color" default="AppTheme.colors.onPrimary">
+  Color for the message text
+</ParamField>
+
+<ParamField path="actionContentColor" type="Color" default="AppTheme.colors.primary">
+  Text color for the action button
+</ParamField>
+
+<ParamField path="dismissActionContentColor" type="Color" default="AppTheme.colors.onPrimary">
+  Color for the dismiss action
+</ParamField>
+
+<ParamField path="content" type="@Composable () -> Unit" required>
+  The message content to display
+</ParamField>
+
+## Styling
+
+### Custom Colors
+
+```kotlin
+Snackbar(
+    containerColor = Color(0xFF323232),
+    contentColor = Color.White,
+    content = { Text("Dark themed snackbar") }
+)
+```
+
+### Custom Shape
+
+```kotlin
+Snackbar(
+    shape = RoundedCornerShape(8.dp),
+    content = { Text("Custom rounded corners") }
+)
+```
+
+## Layout Specifications
+
+The snackbar has the following layout specifications:
+
+- **Container Max Width**: 600.dp
+- **Single Line Height**: 56.dp
+- **Two Lines Height**: 68.dp
+- **Horizontal Spacing**: 16.dp
+- **Horizontal Spacing (Button Side)**: 8.dp
+- **Vertical Padding**: 6.dp
+- **Elevation**: 8.dp
+- **Default Shape**: RoundedCornerShape(12.dp)
+
+## Best Practices
+
+1. **Brief Messages**: Keep messages short and actionable
+2. **Single Action**: Include at most one action button
+3. **Action Labels**: Use short, action-oriented labels like "UNDO", "VIEW", "RETRY"
+4. **Duration**: Let snackbars auto-dismiss after a few seconds
+5. **Positioning**: Display at the bottom of the screen, above navigation bars
+6. **Frequency**: Don't show multiple snackbars simultaneously
+7. **Accessibility**: Ensure action buttons are easily tappable (min 44dp height)
+
+## Integration with SnackbarHost
+
+For proper snackbar management in your app:
+
+```kotlin
+val snackbarHostState = remember { SnackbarHostState() }
+val scope = rememberCoroutineScope()
+
+Scaffold(
+    snackbarHost = {
+        SnackbarHost(hostState = snackbarHostState) { data ->
+            Snackbar(
+                snackbarData = data,
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+) {
+    // Your content
+    Button(
+        onClick = {
+            scope.launch {
+                snackbarHostState.showSnackbar("Action completed")
+            }
+        }
+    ) {
+        Text("Show Snackbar")
+    }
+}
+```
+
+## Source Reference
+
+See the full implementation in `Snackbar.kt:44-97` and `Snackbar.kt:100-131`.

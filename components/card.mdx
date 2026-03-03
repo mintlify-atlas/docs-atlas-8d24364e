@@ -1,0 +1,204 @@
+---
+title: Card
+description: Card components for displaying content in elevated containers with various styles
+icon: 'square'
+---
+
+Cards are surfaces that display content and actions on a single topic. Lumo UI provides three card variants: standard Card, ElevatedCard, and OutlinedCard.
+
+## Basic Card
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier to be applied to the card
+</ParamField>
+
+<ParamField path="shape" type="Shape" default="CardDefaults.Shape">
+  Shape of the card. Defaults to rounded corners with 12dp radius
+</ParamField>
+
+<ParamField path="colors" type="CardColors" default="CardDefaults.cardColors()">
+  Colors to be used for the card's container and content
+</ParamField>
+
+<ParamField path="elevation" type="CardElevation" default="CardDefaults.cardElevation()">
+  Elevation values for different interaction states
+</ParamField>
+
+<ParamField path="border" type="BorderStroke?" default="null">
+  Optional border to draw on the card
+</ParamField>
+
+<ParamField path="content" type="@Composable ColumnScope.() -> Unit" required>
+  Content to be displayed inside the card
+</ParamField>
+
+## Clickable Card
+
+For interactive cards that respond to clicks:
+
+<ParamField path="onClick" type="() -> Unit" required>
+  Callback invoked when the card is clicked
+</ParamField>
+
+<ParamField path="enabled" type="Boolean" default="true">
+  Controls the enabled state of the card
+</ParamField>
+
+<ParamField path="interactionSource" type="MutableInteractionSource" default="MutableInteractionSource()">
+  Source of interactions for the card
+</ParamField>
+
+## Usage Examples
+
+### Default Card
+
+```kotlin
+Card(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(120.dp)
+) {
+    // Card content
+}
+```
+
+### Elevated Card with Click Handler
+
+```kotlin
+ElevatedCard(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(120.dp),
+    onClick = { /* Handle click */ }
+) {
+    // Card content
+}
+```
+
+### Outlined Card
+
+```kotlin
+OutlinedCard(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(120.dp)
+) {
+    // Card content
+}
+```
+
+### Custom Colored Card
+
+```kotlin
+Card(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(120.dp),
+    colors = CardDefaults.cardColors(
+        containerColor = Color(0xFFECEFF1),
+        contentColor = Color(0xFF607D8B)
+    )
+) {
+    // Card content
+}
+```
+
+### Disabled Card
+
+```kotlin
+Card(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(120.dp),
+    onClick = { },
+    enabled = false,
+    colors = CardDefaults.cardColors(
+        containerColor = Color(0xFFBDBDBD),
+        contentColor = Color(0xFF9E9E9E),
+        disabledContainerColor = Color(0xFFEEEEEE),
+        disabledContentColor = Color(0xFFBDBDBD)
+    )
+) {
+    // Card content
+}
+```
+
+## Card Variants
+
+### ElevatedCard
+
+A card with elevated appearance and shadow.
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier to be applied to the card
+</ParamField>
+
+<ParamField path="shape" type="Shape" default="CardDefaults.ElevatedShape">
+  Shape of the elevated card
+</ParamField>
+
+<ParamField path="colors" type="CardColors" default="CardDefaults.elevatedCardColors()">
+  Colors for the elevated card
+</ParamField>
+
+<ParamField path="elevation" type="CardElevation" default="CardDefaults.elevatedCardElevation()">
+  Elevation with default of 2dp, and 4dp for pressed/focused/hovered states
+</ParamField>
+
+### OutlinedCard
+
+A card with a border and no elevation.
+
+<ParamField path="modifier" type="Modifier" default="Modifier">
+  Modifier to be applied to the card
+</ParamField>
+
+<ParamField path="shape" type="Shape" default="CardDefaults.OutlinedShape">
+  Shape of the outlined card
+</ParamField>
+
+<ParamField path="colors" type="CardColors" default="CardDefaults.outlinedCardColors()">
+  Colors for the outlined card
+</ParamField>
+
+<ParamField path="elevation" type="CardElevation" default="CardDefaults.outlinedCardElevation()">
+  Elevation with 0dp default and 1dp hover elevation
+</ParamField>
+
+<ParamField path="border" type="BorderStroke" default="CardDefaults.outlinedCardBorder()">
+  Border stroke with 1dp width using theme outline color
+</ParamField>
+
+## Styling Options
+
+### Card Colors
+
+Customize card colors using `CardDefaults.cardColors()`:
+
+```kotlin
+CardDefaults.cardColors(
+    containerColor: Color = AppTheme.colors.surface,
+    contentColor: Color = AppTheme.colors.onSurface,
+    disabledContainerColor: Color = AppTheme.colors.disabled,
+    disabledContentColor: Color = AppTheme.colors.onDisabled
+)
+```
+
+### Card Elevation
+
+Customize elevation for different interaction states:
+
+```kotlin
+CardDefaults.cardElevation(
+    defaultElevation: Dp = 0.0.dp,
+    pressedElevation: Dp = 0.0.dp,
+    focusedElevation: Dp = 0.0.dp,
+    hoveredElevation: Dp = 1.0.dp,
+    draggedElevation: Dp = 3.0.dp,
+    disabledElevation: Dp = 0.0.dp
+)
+```
+
+## Source Reference
+
+Card component implementation: `components-lab/src/commonMain/kotlin/com/nomanr/lumo/ui/components/card/Card.kt`

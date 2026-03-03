@@ -1,0 +1,66 @@
+---
+title: Components
+description: A comprehensive collection of UI components for Lumo UI
+---
+
+Lumo UI provides a rich set of customizable components built with Kotlin Compose Multiplatform. Each component is designed with accessibility, theming, and ease of use in mind.
+
+## Available Components
+
+<CardGroup cols={2}>
+  <Card title="Button" icon="hand-pointer" href="/components/button">
+    Interactive buttons with multiple variants and styles
+  </Card>
+  
+  <Card title="TextField" icon="input-text" href="/components/textfield">
+    Text input fields with filled and outlined variants
+  </Card>
+  
+  <Card title="Checkbox" icon="square-check" href="/components/checkbox">
+    Checkboxes with tri-state support and custom colors
+  </Card>
+  
+  <Card title="RadioButton" icon="circle-dot" href="/components/radio-button">
+    Radio buttons for single selection from multiple options
+  </Card>
+  
+  <Card title="Switch" icon="toggle-on" href="/components/switch">
+    Toggle switches with smooth animations
+  </Card>
+  
+  <Card title="Slider" icon="sliders" href="/components/slider">
+    Sliders and range sliders for value selection
+  </Card>
+  
+  <Card title="OTPTextField" icon="lock" href="/components/otp-textfield">
+    One-time password input fields with multiple variants
+  </Card>
+</CardGroup>
+
+## Getting Started
+
+All components are available through the `com.nomanr.lumo.ui.components` package and follow consistent design patterns:
+
+- **Theming**: All components integrate with `AppTheme` for consistent styling
+- **States**: Support for enabled, disabled, error, and focused states
+- **Customization**: Colors, shapes, and styles can be customized via defaults objects
+- **Accessibility**: Built with semantic properties and interaction sources
+
+## Common Patterns
+
+Most components follow these common patterns:
+
+```kotlin
+import com.nomanr.lumo.ui.components.*
+
+@Composable
+fun MyScreen() {
+    AppTheme {
+        // Components automatically inherit theme colors
+        Button(
+            text = "Click Me",
+            onClick = { /* handle click */ }
+        )
+    }
+}
+```

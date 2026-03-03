@@ -1,0 +1,127 @@
+---
+title: CLI Commands Overview
+description: Complete reference for all Lumo UI Gradle plugin commands
+---
+
+The Lumo UI plugin provides a set of CLI commands to initialize, configure, and manage UI components in your project.
+
+## Command Syntax
+
+All Lumo commands follow this pattern:
+
+```bash
+./gradlew lumo --<command> [arguments]
+```
+
+## Available Commands
+
+<CardGroup cols={2}>
+  <Card title="init" icon="rocket" href="/commands/init">
+    Initialize the Lumo UI plugin in your project
+  </Card>
+  <Card title="setup" icon="gear" href="/commands/setup">
+    Setup theme and verify configuration
+  </Card>
+  <Card title="add" icon="plus" href="/commands/add">
+    Add a specific UI component
+  </Card>
+  <Card title="add-all" icon="layer-group" href="/commands/add-all">
+    Add all available UI components
+  </Card>
+  <Card title="required-deps" icon="box" href="/commands/required-deps">
+    Show required dependencies
+  </Card>
+  <Card title="available-components" icon="list" href="/commands/available-components">
+    List all available components
+  </Card>
+</CardGroup>
+
+## Quick Reference
+
+<AccordionGroup>
+  <Accordion title="Initialization Commands">
+    | Command | Description |
+    |---------|-------------|
+    | `--init` | Creates default configuration file |
+    | `--setup` | Generates theme files and validates config |
+  </Accordion>
+
+  <Accordion title="Component Commands">
+    | Command | Description |
+    |---------|-------------|
+    | `--add <name>` | Add a specific component by name |
+    | `--add-all` | Add all available components |
+    | `--available-components` | List all component names |
+  </Accordion>
+
+  <Accordion title="Utility Commands">
+    | Command | Description |
+    |---------|-------------|
+    | `--required-deps` | Display required Gradle dependencies |
+    | `--plugin-help` | Show help message |
+  </Accordion>
+</AccordionGroup>
+
+## Typical Workflow
+
+Here's the recommended sequence for setting up Lumo UI:
+
+```bash
+# 1. Initialize the plugin
+./gradlew lumo --init
+
+# 2. Configure lumo.properties file
+# Edit the generated file with your project details
+
+# 3. Check required dependencies
+./gradlew lumo --required-deps
+
+# 4. Add dependencies to build.gradle.kts
+# Copy the output from step 3
+
+# 5. Setup theme
+./gradlew lumo --setup
+
+# 6. Add components as needed
+./gradlew lumo --add Button
+./gradlew lumo --add Card
+```
+
+## Configuration File
+
+Most commands require a valid `lumo.properties` file in your project root. This file is created by the `--init` command and contains:
+
+<ParamField path="ThemeName" type="string" required>
+  Name of your application theme (e.g., `AppTheme`)
+</ParamField>
+
+<ParamField path="ComponentsDir" type="string" required>
+  Relative path from project root to components directory
+</ParamField>
+
+<ParamField path="PackageName" type="string" required>
+  Package name for generated component files
+</ParamField>
+
+<ParamField path="KotlinMultiplatform" type="boolean" default="false">
+  Set to `true` for Kotlin Multiplatform projects
+</ParamField>
+
+## Error Handling
+
+<Warning>
+If you run a command without providing any options, you'll get an error:
+```
+No input provided, run with --plugin-help for more information
+```
+</Warning>
+
+<Tip>
+Use `./gradlew lumo --plugin-help` to see the built-in help message at any time.
+</Tip>
+
+## Next Steps
+
+- Start with the [init command](/commands/init) to initialize your project
+- Learn about [adding components](/commands/add) to your UI
+- Explore [available components](/components/index) in the component library
